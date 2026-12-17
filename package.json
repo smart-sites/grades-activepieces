@@ -1,0 +1,47 @@
+{
+  "name": "@gradescom/piece-grades",
+  "version": "0.1.0",
+  "description": "Grades.com reviews for Activepieces: new review trigger, reply to reviews, AI reply drafts and review requests.",
+  "keywords": [
+    "activepieces",
+    "activepieces-piece",
+    "grades",
+    "grades.com",
+    "reviews",
+    "google reviews",
+    "review management",
+    "review requests",
+    "reviews api"
+  ],
+  "homepage": "https://www.grades.com",
+  "license": "MIT",
+  "author": {
+    "name": "Grades.com",
+    "email": "support@grades.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smart-sites/grades-activepieces.git"
+  },
+  "bugs": {
+    "url": "https://github.com/smart-sites/grades-activepieces/issues",
+    "email": "support@grades.com"
+  },
+  "type": "commonjs",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "dependencies": {
+    "@activepieces/pieces-common": "workspace:*",
+    "@activepieces/pieces-framework": "workspace:*",
+    "@activepieces/core-piece-types": "workspace:*",
+    "@activepieces/core-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "tslib": "2.6.2"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "bundle": "node ../../../../dist/packages/cli/src/index.js pieces bundle",
+    "lint": "eslint 'src/**/*.ts'"
+  }
+}

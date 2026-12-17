@@ -1,0 +1,31 @@
+# Publishes @gradescom/piece-grades to npm with provenance when a tag like v0.1.0 is pushed. Auth is the npm Trusted
+# Publisher (npmjs.com > @gradescom/piece-grades > Settings > Trusted Publishers > GitHub Actions: owner smart-sites,
+# repository grades-activepieces, workflow publish.yml). No NPM_TOKEN.
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: npm install -g npm@latest
+      - name: Tag matches package.json version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: bash scripts/build.sh
+      - run: npm publish ./dist --provenance --access public
